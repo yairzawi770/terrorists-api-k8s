@@ -1,0 +1,7 @@
+docker build -t yairzawi/threat-api:v1 .
+docker push yairzawi/threat-api:v1
+oc apply -f k8s/mongo-service.yaml
+oc apply -f k8s/mongo-statefulset.yaml
+oc apply -f k8s/api-service.yaml
+oc apply -f k8s/api-deployment.yaml
+

@@ -1,0 +1,29 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo
+spec:
+  serviceName: mongo
+  replicas: 3
+matchLabels:
+  app: mongo
+labels:
+  app: mongo
+  tier: database
+containers:
+  - name: mongo
+    image: docker.io/library/mongo:7
+ports:
+  - containerPort: 27017
+env:
+  - name: MONGO_INITDB_ROOT_USERNAME
+    value: admin
+  - name: MONGO_INITDB_ROOT_PASSWORD
+    value: secretpass
+volumeClaimTemplates:
+    name: mongo-data
+    spec:
+      accessModes:
+        - ReadWriteOnce
+storage: 1Gi

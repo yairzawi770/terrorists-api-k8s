@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: NodePort
+metadata:
+  name: threat-api-svc
+  labels:
+    name: threat-api-svc
+spec:
+  ports:
+    - port: 8000
+      targetPort: 8000
+      NodePort: 30080
+  clusterIP: None
+  selector:
+    role: mongo
